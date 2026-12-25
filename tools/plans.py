@@ -22,7 +22,9 @@ def ok(ev):
     except Exception: return False
     # (also a player's own key layout, k "keys", from the 3D Models app: kept so it can be merged into the main game later. Ash,
     # 18 November 2026: "We'll need to save his layout so that in the future we can consider merging into the main game")
-    return isinstance(b, dict) and b.get("k") in ("plan", "keys") and str(b.get("town")) in TOWNS and bool(str(b.get("id") or "").strip())
+    # (and k "done": the suggestions Ash approved or denied, so every device of his knows. Ash, 6 December 2026: "that is showing changes
+    # that on pc I already approved or denied")
+    return isinstance(b, dict) and b.get("k") in ("plan", "keys", "done") and str(b.get("town")) in TOWNS and bool(str(b.get("id") or "").strip())
 
 
 def archive(path):
